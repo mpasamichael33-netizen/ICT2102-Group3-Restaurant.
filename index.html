@@ -97,6 +97,17 @@
 
     nav { display: flex; flex-wrap: wrap; gap: 5px; }
 
+    .menu-toggle {
+      display: none;
+      padding: 10px 15px;
+      color: var(--white);
+      background: var(--green);
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font: 600 14px "Segoe UI", Arial, sans-serif;
+    }
+
     .main-nav {
       align-items: center;
       padding: 6px;
@@ -478,13 +489,16 @@
 
     @media (max-width: 900px) {
       .nav-wrap { flex-wrap: wrap; padding: 12px 0; }
+      .menu-toggle { display: inline-block; margin-left: auto; }
       .main-nav {
-        order: 3;
+        display: none;
+        order: 4;
         width: 100%;
-        justify-content: center;
+        justify-content: flex-start;
         flex-wrap: wrap;
         border-radius: 16px;
       }
+      .main-nav.is-open { display: flex; }
       .hero-grid, .form-grid { grid-template-columns: 1fr; gap: 28px; }
       .hero-img { height: 300px; }
       .menu-grid { grid-template-columns: repeat(2, 1fr); }
@@ -521,7 +535,9 @@
         <span class="brand-mark">KT</span>
         <span>Kaliro Taste<small>Restaurant · Kaliro, Uganda</small></span>
       </a>
-      <nav class="main-nav" aria-label="Main navigation">
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-expanded="false" aria-controls="main-navigation">☰ Menu</button>
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#menu">Our food</a>
@@ -675,8 +691,20 @@
               </select>
             </label>
             <label>Preferred date<input name="date" type="date"></label>
-            <label>Number of guests / portions<input name="quantity" type="number" min="1" value="1"></label>
+            <label>Choose a food item
+              <select name="menuItem" id="menu-item" required>
+                <option value="">Select a food item</option>
+              </select>
+            </label>
+            <label>Number of guests / portions
+              <input name="quantity" id="quantity" type="number" min="1" max="100" value="1" required>
+            </label>
           </div>
+          <div class="menu-table-wrap" id="order-preview" aria-live="polite">
+            <h3>Your order estimate</h3>
+            <p>Select a food item and quantity to see the estimated cost.</p>
+          </div>
+          <button class="button" id="calculate-order" type="button">Calculate order total</button>
 
           <fieldset>
             <legend>How would you like to enjoy your meal?</legend>
@@ -759,41 +787,6 @@
     </div>
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function valuesFor(form, name) {
-      return Array.from(form.querySelectorAll(`[name="${name}"]`))
-        .filter(field => !["checkbox", "radio"].includes(field.type) || field.checked)
-        .map(field => field.value.trim())
-        .filter(Boolean)
-        .join(", ");
-    }
-
-    document.querySelectorAll("form[data-mailto]").forEach(form => {
-      form.addEventListener("submit", event => {
-        event.preventDefault();
-        if (!form.reportValidity()) return;
-
-        const names = [...new Set(
-          Array.from(form.elements).map(field => field.name).filter(Boolean)
-        )];
-
-        const body = names.map(name =>
-          `${name.replaceAll("_", " ")}: ${valuesFor(form, name) || "Not provided"}`
-        ).join("\n");
-
-        const subject = form.id === "feedback-form"
-          ? "Kaliro Taste website feedback"
-          : "Kaliro Taste order or booking enquiry";
-
-        const mailto = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        form.querySelector(".form-note").textContent =
-          "Your email app should open with your message. Review it and press Send to deliver it.";
-        window.location.href = mailto;
-      });
-    });
-  </script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
-```
