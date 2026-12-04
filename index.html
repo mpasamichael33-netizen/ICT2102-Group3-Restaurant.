@@ -97,17 +97,6 @@
 
     nav { display: flex; flex-wrap: wrap; gap: 5px; }
 
-    .menu-toggle {
-      display: none;
-      padding: 10px 15px;
-      color: var(--white);
-      background: var(--green);
-      border: 0;
-      border-radius: 8px;
-      cursor: pointer;
-      font: 600 14px "Segoe UI", Arial, sans-serif;
-    }
-
     .main-nav {
       align-items: center;
       padding: 6px;
@@ -456,6 +445,16 @@
     .choice input { accent-color: var(--green-light); }
     .consent { display: flex !important; }
     .form-note { color: var(--green-light); font-size: 13px; }
+    .order-items-block { grid-column: 1 / -1; margin: 8px 0 18px; padding: 18px; background: #fffaf1; border: 1px solid var(--line); border-radius: 10px; }
+    .order-items-block h3 { margin-bottom: 6px; }
+    .order-help, #order-total-note { color: var(--muted); font-size: 13px; }
+    .order-item-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(90px, .7fr) auto; align-items: end; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .order-item-row label { margin: 0; }
+    .remove-order-item { margin-bottom: 15px; padding: 9px 12px; color: #8b2d20; background: #fff; border: 1px solid #d9aaa2; border-radius: 6px; cursor: pointer; }
+    .order-total { margin-top: 16px; padding: 15px; background: #edf3e8; border-radius: 8px; }
+    .order-total > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; color: var(--green); }
+    .order-total strong { font-size: 23px; }
+    .order-total p { margin: 5px 0 0; }
 
     .contact-section { background: var(--cream); }
 
@@ -489,16 +488,13 @@
 
     @media (max-width: 900px) {
       .nav-wrap { flex-wrap: wrap; padding: 12px 0; }
-      .menu-toggle { display: inline-block; margin-left: auto; }
       .main-nav {
-        display: none;
-        order: 4;
+        order: 3;
         width: 100%;
-        justify-content: flex-start;
+        justify-content: center;
         flex-wrap: wrap;
         border-radius: 16px;
       }
-      .main-nav.is-open { display: flex; }
       .hero-grid, .form-grid { grid-template-columns: 1fr; gap: 28px; }
       .hero-img { height: 300px; }
       .menu-grid { grid-template-columns: repeat(2, 1fr); }
@@ -519,11 +515,77 @@
       .footer-row { align-items: flex-start; flex-direction: column; }
     }
 
+
+    .hero-grid { display: flex; }
+    .hero-grid > div, .hero-grid > img { flex: 1 1 0; min-width: 0; }
+    .hero-grid > img { width: 50%; }
+    .food-card .meal-price {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .table-scroll { max-width: 100%; overflow-x: auto; }
+    .table-scroll:focus { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button-secondary {
+      display: inline-block; padding: 12px 19px; color: var(--green);
+      background: #f4efe4; border: 1px solid var(--line); border-radius: 999px;
+      cursor: pointer; font: 600 15px "Segoe UI", Arial, sans-serif;
+    }
+    .info-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+    }
+    .info-card {
+      min-width: 0; padding: 22px; background: var(--white);
+      border: 1px solid var(--line); border-radius: 10px;
+    }
+    .media-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+    }
+    .media-grid video, .media-grid audio { display: block; width: 100%; max-width: 100%; }
+    .media-card {
+      min-width: 0; padding: 18px; background: var(--white);
+      border: 1px solid var(--line); border-radius: 10px;
+    }
+    .media-card p { color: var(--muted); }
+    .reservation-intro {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .reservation-intro > * { min-width: 0; }
+    .reservation-panel { max-width: 850px; margin: 28px auto 0; }
+    .price-table { min-width: 600px; }
+    @media (max-width: 900px) {
+      .hero-grid { flex-direction: column; }
+      .hero-grid > img { width: 100%; }
+      .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero-grid { gap: 22px; }
+      .hero-grid > img { width: 100%; }
+      .info-grid { grid-template-columns: 1fr; }
+      .form-actions .button, .form-actions .button-secondary { flex: 1 1 100%; }
+      .main-nav { justify-content: flex-start; }
+      .main-nav a { padding: 8px 10px; }
+      .footer-nav { flex-wrap: wrap; }
+      .menu-table-wrap { overflow: visible; }
+      .table-scroll { overflow-x: auto; }
+      .price-table { min-width: 600px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
         transition: none !important;
       }
+    }
+    @media (max-width: 600px) {
+      .order-item-row { grid-template-columns: 1fr 1fr; }
+      .order-item-row label:first-child { grid-column: 1 / -1; }
+      .remove-order-item { margin: 0 0 15px; }
     }
   </style>
 </head>
@@ -535,14 +597,13 @@
         <span class="brand-mark">KT</span>
         <span>Kaliro Taste<small>Restaurant · Kaliro, Uganda</small></span>
       </a>
-      <button class="menu-toggle" id="menu-toggle" type="button"
-        aria-expanded="false" aria-controls="main-navigation">☰ Menu</button>
-      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+      <nav class="main-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#menu">Our food</a>
         <a href="#gallery">Gallery</a>
-        <a href="#order">Order / book</a>
+        <a href="#order">Order</a>
+        <a href="#reservation">Reserve</a>
         <a href="#feedback">Feedback</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -558,7 +619,7 @@
           <h1>Ugandan flavour.<br><em>A place at our table.</em></h1>
           <p class="lead">Enjoy freshly prepared local favourites, generous portions and a warm welcome in Kaliro District.</p>
           <a class="button" href="#menu">Explore our menu →</a>
-          <a class="text-link" href="#order">Order, book or ask a question ↓</a>
+          <a class="text-link" href="#order">Place a food order ↓</a><br><a class="text-link" href="#reservation">Reserve a table ↓</a>
         </div>
         <img class="hero-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=720&q=65" alt="Welcoming restaurant dining room" width="720" height="480">
       </div>
@@ -592,30 +653,30 @@
         <div class="menu-grid">
           <article class="food-card">
             <img loading="lazy" width="480" height="300" src="https://3.bp.blogspot.com/-82UOsXp8lqE/VcBoSMnqNeI/AAAAAAAAAB4/h8cVY-qHSyM/s640/matoke-2.jpg" alt="Matooke served with beef stew">
-            <div><h3>Matooke &amp; beef</h3><p>Steamed matooke with tender beef and savoury sauce.</p></div>
+            <div><h3>Matooke &amp; beef</h3><p>Steamed matooke with tender beef and savoury sauce.</p><span class="meal-price">UGX 35,000</span></div>
           </article>
           <article class="food-card">
             <img loading="lazy" width="480" height="300" src="https://volcanoesparkrwanda.org/wp-content/uploads/2024/08/chicken-luwombo.webp" alt="Chicken luwombo cooked in a banana leaf">
-            <div><h3>Chicken luwombo</h3><p>Chicken and vegetables slow-cooked in a banana leaf parcel.</p></div>
+            <div><h3>Chicken luwombo</h3><p>Chicken and vegetables slow-cooked in a banana leaf parcel.</p><span class="meal-price">UGX 55,000</span></div>
           </article>
           <article class="food-card">
             <img loading="lazy" width="480" height="300" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Fresh_fish_stew_with_Matooke%2C_pumpkin%2C_sweet_potatoes_and_french_beans.jpg/480px-Fresh_fish_stew_with_Matooke%2C_pumpkin%2C_sweet_potatoes_and_french_beans.jpg" alt="Fish stew served with matooke and vegetables">
-            <div><h3>Fish &amp; matooke</h3><p>Fish stew with matooke and local vegetable sides.</p></div>
+            <div><h3>Fish &amp; matooke</h3><p>Fish stew with matooke and local vegetable sides.</p><span class="meal-price">UGX 45,000</span></div>
           </article>
           <article class="food-card">
             <img loading="lazy" width="480" height="300" src="https://images.csmonitor.com/csm/2023/04/1155173_4_0427-DDP-OROLEX-LEDE_standard.jpg?alias=standard_900x600" alt="A Ugandan rolex chapati being prepared">
-            <div><h3>Ugandan rolex</h3><p>Egg and vegetables rolled inside freshly cooked chapati.</p></div>
+            <div><h3>Ugandan rolex</h3><p>Egg and vegetables rolled inside freshly cooked chapati.</p><span class="meal-price">UGX 20,000</span></div>
           </article>
           <article class="food-card">
             <img loading="lazy" width="480" height="300" src="https://www.theeastafrican.co.ke/resource/blob/4542766/440986ac3756ce88be25282999b3eafe/katogo-data.jpg" alt="A bowl of Ugandan katogo breakfast stew">
-            <div><h3>Katogo</h3><p>A hearty local breakfast with matooke, potatoes and stew.</p></div>
+            <div><h3>Katogo</h3><p>A hearty local breakfast with matooke, potatoes and stew.</p><span class="meal-price">UGX 25,000</span></div>
           </article>
         </div>
 
         <div class="menu-table-wrap">
           <h3>Meal &amp; drinks prices</h3>
           <p>Sample prices in UGX. Please confirm these amounts with Kaliro Taste before publishing.</p>
-          <table class="price-table">
+          <div class="table-scroll" role="region" aria-label="Menu and prices; scroll horizontally if needed" tabindex="0"><table class="price-table">
             <thead><tr><th scope="col">Item</th><th scope="col">Description</th><th scope="col">Price (UGX)</th></tr></thead>
             <tbody>
               <tr><th scope="row">Matooke &amp; beef</th><td>Matooke with beef stew</td><td>35,000</td></tr>
@@ -628,7 +689,7 @@
               <tr><th scope="row">Wine</th><td>Glass of house wine</td><td>45,000</td></tr>
               <tr><th scope="row">Spirits / cocktails</th><td>Selected spirits or mixed drinks</td><td>60,000–100,000</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </section>
@@ -661,7 +722,7 @@
         <p class="eyebrow">Enjoy it your way</p>
         <h2>Dine in, takeaway or ask about catering.</h2>
         <p>Use the form below to tell us what you need. We will follow up using the contact details you provide.</p>
-        <a class="text-link" href="#order">Go to the order and booking form →</a>
+        <a class="text-link" href="#order">Go to the food-order form →</a> · <a class="text-link" href="#reservation">Reserve a table →</a>
       </div>
     </section>
 
@@ -691,20 +752,54 @@
               </select>
             </label>
             <label>Preferred date<input name="date" type="date"></label>
-            <label>Choose a food item
-              <select name="menuItem" id="menu-item" required>
-                <option value="">Select a food item</option>
-              </select>
-            </label>
-            <label>Number of guests / portions
-              <input name="quantity" id="quantity" type="number" min="1" max="100" value="1" required>
-            </label>
+            <div class="order-items-block">
+              <h3>Choose your food and quantities</h3>
+              <p class="order-help">Add one or more items. The total updates automatically as you change the meals or quantities.</p>
+              <div id="order-items">
+                <div class="order-item-row">
+                  <label>Food / drink
+                    <select class="order-food" required>
+                      <option value="">Choose an item</option>
+                      <option value="Matooke &amp; beef" data-price="35000">Matooke &amp; beef — UGX 35,000</option>
+                      <option value="Chicken luwombo" data-price="55000">Chicken luwombo — UGX 55,000</option>
+                      <option value="Fish &amp; matooke" data-price="45000">Fish &amp; matooke — UGX 45,000</option>
+                      <option value="Ugandan rolex" data-price="20000">Ugandan rolex — UGX 20,000</option>
+                      <option value="Katogo" data-price="25000">Katogo — UGX 25,000</option>
+                      <option value="Soft drinks" data-price="20000">Soft drinks — UGX 20,000</option>
+                      <option value="Beer" data-price="30000">Beer — UGX 30,000</option>
+                      <option value="Wine" data-price="45000">Wine — UGX 45,000</option>
+                      <option value="Other / price to be confirmed" data-price="">Other / price to be confirmed</option>
+                    </select>
+                  </label>
+                  <label>Quantity
+                    <input class="order-quantity" type="number" min="1" step="1" value="1" required>
+                  </label>
+                  <button class="remove-order-item" type="button" aria-label="Remove this item" title="Remove item">Remove</button>
+                </div>
+              </div>
+              <button class="button-secondary" id="add-order-item" type="button">+ Add another item</button>
+              <div class="order-total" aria-live="polite">
+                <div><span>Estimated subtotal</span><strong id="order-total">UGX 0</strong></div>
+                <p id="order-total-note">Choose food and quantities to calculate your order.</p>
+              </div>
+              <input type="hidden" name="order_summary" id="order-summary">
+              <input type="hidden" name="estimated_total" id="estimated-total" value="UGX 0">
+            </div>
           </div>
-          <div class="menu-table-wrap" id="order-preview" aria-live="polite">
-            <h3>Your order estimate</h3>
-            <p>Select a food item and quantity to see the estimated cost.</p>
-          </div>
-          <button class="button" id="calculate-order" type="button">Calculate order total</button>
+
+          <fieldset>
+            <legend>Delivery option</legend>
+            <label class="choice"><input type="radio" name="delivery" value="Collect / takeaway" required> Collect / takeaway</label>
+            <label class="choice"><input type="radio" name="delivery" value="Request delivery"> Request delivery</label>
+            <label class="choice"><input type="radio" name="delivery" value="Dine at restaurant"> Dine at restaurant</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Preferred payment option</legend>
+            <label class="choice"><input type="radio" name="payment" value="Cash" required> Cash</label>
+            <label class="choice"><input type="radio" name="payment" value="Mobile money"> Mobile money</label>
+            <label class="choice"><input type="radio" name="payment" value="Card / other"> Card / other</label>
+          </fieldset>
 
           <fieldset>
             <legend>How would you like to enjoy your meal?</legend>
@@ -723,7 +818,45 @@
           <label>Meal or event details
             <textarea name="details" rows="4" placeholder="Tell us the dishes, time, location or other details."></textarea>
           </label>
-          <button class="button" type="submit">Submit order / booking enquiry →</button>
+          <div class="form-actions"><button class="button" type="submit">Submit order enquiry →</button><button class="button-secondary" type="reset">Reset form</button></div>
+          <p class="form-note" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+
+    <section class="section form-section" id="reservation">
+      <div class="container">
+        <div class="reservation-intro">
+          <div class="form-copy">
+            <p class="eyebrow">Plan your visit</p>
+            <h2>Reserve a table</h2>
+            <p>Send your preferred date, time and seating needs. This website sends an email enquiry; it does not store or confirm reservations.</p>
+          </div>
+          <a class="button" href="#contact">Contact the restaurant</a>
+        </div>
+        <form class="panel reservation-panel" id="reservation-form" data-mailto="wayera2004@gmail.com">
+          <div class="fields">
+            <label>Full name<input name="reservation_name" autocomplete="name" required></label>
+            <label>Phone number<input name="reservation_phone" type="tel" autocomplete="tel" required></label>
+            <label>Email address<input name="reservation_email" type="email" autocomplete="email"></label>
+            <label>Reservation date<input name="reservation_date" type="date" required></label>
+            <label>Preferred time<input name="reservation_time" type="time" required></label>
+            <label>Number of people<input name="people" type="number" min="1" max="100" value="2" required></label>
+          </div>
+          <fieldset>
+            <legend>Seating preference</legend>
+            <label class="choice"><input type="radio" name="seating" value="Indoor" required> Indoor</label>
+            <label class="choice"><input type="radio" name="seating" value="Outdoor / garden"> Outdoor / garden</label>
+            <label class="choice"><input type="radio" name="seating" value="No preference"> No preference</label>
+          </fieldset>
+          <label>Special requirements
+            <textarea name="special_requirements" rows="3" placeholder="Accessibility, children, occasion or other requests"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="button" type="submit">Submit reservation enquiry →</button>
+            <button class="button-secondary" type="reset">Reset form</button>
+          </div>
           <p class="form-note" aria-live="polite"></p>
         </form>
       </div>
@@ -765,6 +898,60 @@
       </div>
     </section>
 
+
+    <section class="section" id="visit">
+      <div class="container">
+        <div class="section-title">
+          <p class="eyebrow">Visit Kaliro Taste</p>
+          <h2>Opening hours &amp; useful information</h2>
+          <p>Please contact the restaurant to confirm today's hours, availability and exact directions before travelling.</p>
+        </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Opening hours</h3>
+            <p><strong>Monday – Sunday</strong><br>Hours to be confirmed by the restaurant.</p>
+          </article>
+          <article class="info-card">
+            <h3>Location</h3>
+            <p>Kaliro District, Uganda</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Kaliro%2C+Uganda" target="_blank" rel="noopener">View Kaliro on Google Maps ↗</a>
+          </article>
+          <article class="info-card">
+            <h3>Contact</h3>
+            <p><a href="tel:+256760085162">+256 760 085162</a><br><a href="tel:+256702950184">+256 702 950184</a><br><a href="mailto:wayera2004@gmail.com">Email Kaliro Taste</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="multimedia">
+      <div class="container">
+        <div class="section-title">
+          <p class="eyebrow">Explore and listen</p>
+          <h2>Restaurant multimedia</h2>
+          <p>Audio and video players resize to fit the available screen width.</p>
+        </div>
+        <div class="media-grid">
+          <article class="media-card">
+            <h3>Restaurant audio</h3>
+            <p>Sample audio player. Replace this sample with an audio recording owned by the restaurant.</p>
+            <audio controls preload="none">
+              <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </article>
+          <article class="media-card">
+            <h3>Food and dining video</h3>
+            <p>Sample video player. Replace this sample with a restaurant video.</p>
+            <video controls preload="metadata" poster="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=720&amp;q=65">
+              <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+              Your browser does not support the video element.
+            </video>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section contact-section" id="contact">
       <div class="container narrow">
         <p class="eyebrow">Come say hello</p>
@@ -781,12 +968,128 @@
       <span>© <span id="year"></span> Kaliro Taste Restaurant</span>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="#home">Home</a><a href="#menu">Our food</a>
-        <a href="#gallery">Gallery</a><a href="#order">Order / book</a>
+        <a href="#gallery">Gallery</a><a href="#order">Order</a>
+        <a href="#reservation">Reserve</a>
         <a href="#feedback">Feedback</a>
       </nav>
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const orderItems = document.getElementById("order-items");
+    const orderTotal = document.getElementById("order-total");
+    const orderTotalNote = document.getElementById("order-total-note");
+    const orderSummary = document.getElementById("order-summary");
+    const estimatedTotal = document.getElementById("estimated-total");
+    const ugx = amount => "UGX " + amount.toLocaleString("en-UG");
+
+    function updateOrderTotal() {
+      let total = 0;
+      let hasUnpricedItem = false;
+      const lines = [];
+
+      orderItems.querySelectorAll(".order-item-row").forEach(row => {
+        const select = row.querySelector(".order-food");
+        const quantityInput = row.querySelector(".order-quantity");
+        const option = select.options[select.selectedIndex];
+        const quantity = Math.max(1, Number.parseInt(quantityInput.value, 10) || 1);
+        if (!select.value) return;
+
+        const priceText = option.dataset.price;
+        if (priceText === undefined || priceText === "") {
+          hasUnpricedItem = true;
+          lines.push(`${select.value} x ${quantity} — price to be confirmed`);
+        } else {
+          const price = Number(priceText);
+          const lineTotal = price * quantity;
+          total += lineTotal;
+          lines.push(`${select.value} x ${quantity} @ ${ugx(price)} = ${ugx(lineTotal)}`);
+        }
+      });
+
+      const hasSelection = lines.length > 0;
+      orderTotal.textContent = hasSelection ? ugx(total) : "UGX 0";
+      if (!hasSelection) {
+        orderTotalNote.textContent = "Choose food and quantities to calculate your order.";
+      } else if (hasUnpricedItem) {
+        orderTotalNote.textContent = "Some selected items have no fixed price. The displayed amount is a partial estimate; the restaurant must confirm the final total.";
+      } else {
+        orderTotalNote.textContent = "Estimated subtotal for the selected items. Delivery charges, if any, are not included.";
+      }
+      orderSummary.value = lines.join("; ") || "No items selected";
+      estimatedTotal.value = hasUnpricedItem ? `${ugx(total)} (partial estimate; final price to be confirmed)` : ugx(total);
+    }
+
+    function addOrderRow() {
+      const firstRow = orderItems.querySelector(".order-item-row");
+      const row = firstRow.cloneNode(true);
+      row.querySelector(".order-food").selectedIndex = 0;
+      row.querySelector(".order-quantity").value = 1;
+      orderItems.appendChild(row);
+      updateOrderTotal();
+    }
+
+    document.getElementById("add-order-item").addEventListener("click", addOrderRow);
+    orderItems.addEventListener("input", updateOrderTotal);
+    orderItems.addEventListener("change", updateOrderTotal);
+    orderItems.addEventListener("click", event => {
+      if (!event.target.classList.contains("remove-order-item")) return;
+      const rows = orderItems.querySelectorAll(".order-item-row");
+      if (rows.length > 1) event.target.closest(".order-item-row").remove();
+      else {
+        rows[0].querySelector(".order-food").selectedIndex = 0;
+        rows[0].querySelector(".order-quantity").value = 1;
+      }
+      updateOrderTotal();
+    });
+    updateOrderTotal();
+
+    function valuesFor(form, name) {
+      return Array.from(form.querySelectorAll(`[name="${name}"]`))
+        .filter(field => !["checkbox", "radio"].includes(field.type) || field.checked)
+        .map(field => field.value.trim())
+        .filter(Boolean)
+        .join(", ");
+    }
+
+    document.querySelectorAll("form[data-mailto]").forEach(form => {
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const names = [...new Set(
+          Array.from(form.elements).map(field => field.name).filter(Boolean)
+        )];
+
+        const body = names.map(name =>
+          `${name.replaceAll("_", " ")}: ${valuesFor(form, name) || "Not provided"}`
+        ).join("\n");
+
+        const subject = form.id === "feedback-form"
+          ? "Kaliro Taste website feedback"
+          : form.id === "reservation-form"
+            ? "Kaliro Taste table reservation enquiry"
+            : "Kaliro Taste food order enquiry";
+
+        const mailto = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        form.querySelector(".form-note").textContent =
+          "Your email app should open with your message. Review it and press Send to deliver it.";
+        window.location.href = mailto;
+      });
+
+      if (form.id === "order-form") {
+        form.addEventListener("reset", () => {
+          setTimeout(() => {
+            const rows = orderItems.querySelectorAll(".order-item-row");
+            rows.forEach((row, index) => { if (index > 0) row.remove(); });
+            updateOrderTotal();
+          }, 0);
+        });
+      }
+    });
+  </script>
 </body>
 </html>
+```
